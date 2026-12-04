@@ -28,7 +28,13 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 			return (1);
 		}
 	node = malloc(sizeof(*node));
-	if (!node || !(node->key = strdup(key)))
+	if (!node)
+	{
+		free(copy);
+		return (0);
+	}
+	node->key = strdup(key);
+	if (!node->key)
 	{
 		free(copy);
 		free(node);
@@ -39,4 +45,3 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 	ht->array[i] = node;
 	return (1);
 }
-
