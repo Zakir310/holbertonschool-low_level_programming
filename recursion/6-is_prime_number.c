@@ -7,7 +7,7 @@
  *
  * Return: 1 si aucun diviseur trouvé, 0 sinon
  */
-static int check_div(int n, int i)
+int check_div(int n, int i)
 {
 	if (i > n / i)
 		return (1);
